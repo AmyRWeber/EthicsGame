@@ -38,6 +38,8 @@ button{font:inherit;cursor:pointer}
 .why{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--good);border-radius:12px;padding:12px 14px;margin:6px 0 14px;display:none}
 .why.on{display:block}
 .why b{display:block;margin-bottom:2px}
+.why .src{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.why .src a{color:var(--ink);font-weight:600}
 .burst{position:fixed;left:50%;top:40%;pointer-events:none}
 .burst i{position:absolute;width:10px;height:10px;border-radius:50%;animation:fly .9s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
@@ -129,6 +131,7 @@ var ROUNDS=[
  r:["A lawyer may pay a witness’s reasonable expenses to attend.","A lawyer may not pay a witness a fee that depends on the outcome of the case.","A lawyer may not threaten criminal charges just to gain an advantage in a civil matter."],
  w:"Hiding or destroying evidence a party is entitled to is prohibited, even if it hurts the case."}
 ];
+var RULES_PDF="https://nysba.org/wp-content/uploads/2026/09/NYSBA-NY-Rules-of-Professional-Conduct-as-amended-through-July-1-2026.pdf";
 var $=function(i){return document.getElementById(i)};
 var deck,idx,score,locked;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -147,7 +150,12 @@ function round(){
    if(it.fake){
     locked=true;b.className="opt right";if(first){score++}
     $("msg").textContent=first?"Yes! That is the fake. +1 for the team.":"Got it. No point this round, but you found it.";
-    $("why").innerHTML="<b>Why it is false</b>";$("why").appendChild(document.createTextNode(r.w));$("why").className="why on";
+    $("why").innerHTML="<b>Why it is false</b>";$("why").appendChild(document.createTextNode(r.w));
+    var nums=r.t.match(/\d+\.\d+/g)||[];
+    if(nums.length){var p=document.createElement("p");p.className="src";p.appendChild(document.createTextNode("Read the rule"+(nums.length>1?"s":"")+": "));
+     nums.forEach(function(n,k){if(k)p.appendChild(document.createTextNode(" and "));var a=document.createElement("a");a.href=RULES_PDF;a.target="_blank";a.rel="noopener";a.textContent="Rule "+n;p.appendChild(a)});
+     $("why").appendChild(p)}
+    $("why").className="why on";
     status();burst();
     Array.prototype.forEach.call(box.children,function(c){c.disabled=true});
     $("next").textContent=(idx===deck.length-1)?"See results":"Next round";$("next").style.display="inline-block";
