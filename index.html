@@ -116,8 +116,8 @@ var ROUNDS=[
  r:["Client money must be kept in a separate account from the lawyer’s own money.","A lawyer must promptly tell a client when the lawyer receives funds for that client.","A lawyer must keep trust account records for seven years."],
  w:"Client funds are never the lawyer’s to borrow, even briefly. That is called commingling or conversion."},
 {t:"Advertising (Rule 7.1)",f:"A lawyer’s ad may guarantee a result if the lawyer feels confident about the case.",
- r:["A lawyer’s ad may not be false or misleading.","A lawyer’s ad generally must be labeled “Attorney Advertising.”","A lawyer must keep a copy of each ad for at least three years."],
- w:"No ad may guarantee a result. Confidence does not change that."},
+ r:["A lawyer’s ad may not be false or misleading.","A lawyer’s ad must name at least one lawyer or law firm responsible for it.","A lawyer who claims to be a certified specialist must name the certifying organization."],
+ w:"Promising a result is misleading, since no lawyer can promise how a case will turn out. The rules bar misleading communications about a lawyer’s services."},
 {t:"Conflicts (Rules 1.7 and 1.8)",f:"A lawyer may buy the media rights to a client’s story while the case is still going.",
  r:["A lawyer may not begin a sexual relationship with a current client.","A lawyer who does a business deal with a client needs written consent and a chance for the client to get independent advice.","A lawyer may represent clients with a conflict only with informed consent confirmed in writing, and a reasonable belief the work will not suffer."],
  w:"Acquiring media rights to a client’s story during the case is a conflict the rules prohibit."},
@@ -132,6 +132,7 @@ var ROUNDS=[
  w:"Hiding or destroying evidence a party is entitled to is prohibited, even if it hurts the case."}
 ];
 var RULES_PDF="https://nysba.org/wp-content/uploads/2026/09/NYSBA-NY-Rules-of-Professional-Conduct-as-amended-through-July-1-2026.pdf";
+var RULE_PAGES={"1.2":15,"1.4":23,"1.5":28,"1.6":35,"1.7":47,"1.8":62,"1.15":113,"3.3":148,"3.4":155,"5.4":192,"7.1":221};
 var $=function(i){return document.getElementById(i)};
 var deck,idx,score,locked;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -153,7 +154,7 @@ function round(){
     $("why").innerHTML="<b>Why it is false</b>";$("why").appendChild(document.createTextNode(r.w));
     var nums=r.t.match(/\d+\.\d+/g)||[];
     if(nums.length){var p=document.createElement("p");p.className="src";p.appendChild(document.createTextNode("Read the rule"+(nums.length>1?"s":"")+": "));
-     nums.forEach(function(n,k){if(k)p.appendChild(document.createTextNode(" and "));var a=document.createElement("a");a.href=RULES_PDF;a.target="_blank";a.rel="noopener";a.textContent="Rule "+n;p.appendChild(a)});
+     nums.forEach(function(n,k){if(k)p.appendChild(document.createTextNode(" and "));var a=document.createElement("a");a.href=RULES_PDF;a.target="_blank";a.rel="noopener";a.textContent="Rule "+n+(RULE_PAGES[n]?" (starts on page "+RULE_PAGES[n]+")":"");p.appendChild(a)});
      $("why").appendChild(p)}
     $("why").className="why on";
     status();burst();
