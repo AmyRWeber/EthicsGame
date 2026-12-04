@@ -18,7 +18,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
 .hero{text-align:center;padding:36px 8px}
 .hero h1{font-size:clamp(40px,11vw,60px)}
 .hero p{max-width:30ch;margin:14px auto 24px;color:var(--muted);font-size:19px}
-.scale{width:96px;height:80px;margin:0 auto 6px;display:block}
+.scale{width:min(220px,60vw);height:auto;margin:0 auto 10px;display:block}
 button{font:inherit;cursor:pointer}
 .btn{min-height:52px;padding:12px 28px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:18px}
 .btn:focus-visible,.opt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -52,7 +52,32 @@ button{font:inherit;cursor:pointer}
 <body>
 <main>
 <section id="start" class="screen on hero">
-<svg class="scale" viewBox="0 0 96 80" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"><path d="M48 12v58M30 72h36M16 24h64"/><path d="M16 24L6 48h20zM80 24L70 48h20z" fill="var(--accent)"/></g><circle cx="48" cy="12" r="6" fill="var(--ink)"/></svg>
+<svg class="scale" viewBox="0 0 200 160" aria-hidden="true">
+<g stroke="var(--ink)" stroke-width="4" stroke-linejoin="round">
+<rect x="42" y="132" width="116" height="14" rx="5" fill="var(--ink)"/>
+<rect x="60" y="118" width="80" height="16" rx="4" fill="var(--accent)"/>
+<g transform="translate(92,74) rotate(-35)">
+<rect x="-5" y="-14" width="10" height="92" rx="5" fill="var(--ink)"/>
+<rect x="-38" y="-46" width="76" height="34" rx="7" fill="var(--accent)"/>
+<rect x="-26" y="-46" width="8" height="34" fill="var(--ink)" stroke="none"/>
+<rect x="18" y="-46" width="8" height="34" fill="var(--ink)" stroke="none"/>
+</g>
+</g>
+<g>
+<rect x="150" y="30" width="10" height="5" rx="1" fill="#e2725b" transform="rotate(30 155 32)"/>
+<circle cx="172" cy="62" r="4" fill="#5aa9e6"/>
+<rect x="132" y="8" width="9" height="5" rx="1" fill="#2f9e6e" transform="rotate(-20 136 10)"/>
+<circle cx="182" cy="100" r="3.5" fill="#f2b84b"/>
+<rect x="158" y="84" width="10" height="5" rx="1" fill="#2f9e6e" transform="rotate(55 163 86)"/>
+<circle cx="24" cy="40" r="4" fill="#e2725b"/>
+<rect x="10" y="78" width="10" height="5" rx="1" fill="#5aa9e6" transform="rotate(-40 15 80)"/>
+<circle cx="30" cy="110" r="3.5" fill="#2f9e6e"/>
+<rect x="44" y="10" width="9" height="5" rx="1" fill="#f2b84b" transform="rotate(25 48 12)"/>
+<circle cx="112" cy="18" r="3" fill="#5aa9e6"/>
+<rect x="20" y="132" width="9" height="5" rx="1" fill="#f2b84b" transform="rotate(15 24 134)"/>
+<circle cx="176" cy="134" r="3" fill="#e2725b"/>
+</g>
+</svg>
 <h1>Spot the Fake</h1>
 <p>Three statements about the NY ethics rules are true. Find the fake together.</p>
 <button class="btn" id="go">Start</button>
