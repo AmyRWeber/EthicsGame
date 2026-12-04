@@ -1,6 +1,6 @@
 # Spot the Fake
 
-![A balance scale beside four answer cards labeled A to D, with card B lit up in green as the fake and confetti around it.](cover.svg)
+![A gavel with confetti beside four answer cards labeled A to D, with card B lit up in green as the fake and confetti around it.](cover.svg)
 
 A short team quiz game for law students and lawyers who want to practice the New York Rules of Professional Conduct.
 

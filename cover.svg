@@ -3,12 +3,31 @@
   <circle cx="1080" cy="90" r="160" fill="#fdecc8"/>
   <circle cx="110" cy="540" r="140" fill="#dcf3e8"/>
 
-  <!-- scales of justice -->
-  <g fill="none" stroke="#17324d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M220 130v330M140 470h160M90 180h260"/>
-    <path d="M90 180L50 290h80zM350 180L310 290h80z" fill="#f2b84b"/>
+  <!-- gavel with confetti -->
+  <g transform="translate(20 150) scale(2)">
+    <g stroke="#17324d" stroke-width="4" stroke-linejoin="round">
+      <rect x="42" y="132" width="116" height="14" rx="5" fill="#17324d"/>
+      <rect x="60" y="118" width="80" height="16" rx="4" fill="#f2b84b"/>
+      <g transform="translate(92,74) rotate(-35)">
+        <rect x="-5" y="-14" width="10" height="92" rx="5" fill="#17324d"/>
+        <rect x="-38" y="-46" width="76" height="34" rx="7" fill="#f2b84b"/>
+        <rect x="-26" y="-46" width="8" height="34" fill="#17324d" stroke="none"/>
+        <rect x="18" y="-46" width="8" height="34" fill="#17324d" stroke="none"/>
+      </g>
+    </g>
+    <rect x="150" y="30" width="10" height="5" rx="1" fill="#e2725b" transform="rotate(30 155 32)"/>
+    <circle cx="172" cy="62" r="4" fill="#5aa9e6"/>
+    <rect x="132" y="8" width="9" height="5" rx="1" fill="#2f9e6e" transform="rotate(-20 136 10)"/>
+    <circle cx="182" cy="100" r="3.5" fill="#f2b84b"/>
+    <rect x="158" y="84" width="10" height="5" rx="1" fill="#2f9e6e" transform="rotate(55 163 86)"/>
+    <circle cx="24" cy="40" r="4" fill="#e2725b"/>
+    <rect x="10" y="78" width="10" height="5" rx="1" fill="#5aa9e6" transform="rotate(-40 15 80)"/>
+    <circle cx="30" cy="110" r="3.5" fill="#2f9e6e"/>
+    <rect x="44" y="10" width="9" height="5" rx="1" fill="#f2b84b" transform="rotate(25 48 12)"/>
+    <circle cx="112" cy="18" r="3" fill="#5aa9e6"/>
+    <rect x="20" y="132" width="9" height="5" rx="1" fill="#f2b84b" transform="rotate(15 24 134)"/>
+    <circle cx="176" cy="134" r="3" fill="#e2725b"/>
   </g>
-  <circle cx="220" cy="130" r="18" fill="#17324d"/>
 
   <!-- title -->
   <text x="760" y="140" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="700" fill="#17324d">Spot the Fake</text>
